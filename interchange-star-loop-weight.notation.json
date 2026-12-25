@@ -1,0 +1,349 @@
+{
+  "labels": {
+    "d-B": [
+      "4",
+      "6",
+      "section*.24"
+    ],
+    "d-F": [
+      "4",
+      "4",
+      "section*.16"
+    ],
+    "d-G": [
+      "4",
+      "5",
+      "section*.19"
+    ],
+    "d-GJ": [
+      "3",
+      "3",
+      "section*.12"
+    ],
+    "d-GJ2": [
+      "3",
+      "3",
+      "section*.13"
+    ],
+    "d-R": [
+      "3",
+      "3",
+      "section*.11"
+    ],
+    "d-Z": [
+      "3",
+      "4",
+      "section*.17"
+    ],
+    "d-cit": [
+      "2",
+      "3",
+      "section*.8"
+    ],
+    "d-d2": [
+      "2",
+      "3",
+      "section*.10"
+    ],
+    "d-e": [
+      "5",
+      "7",
+      "section*.31"
+    ],
+    "d-g": [
+      "6",
+      "7",
+      "section*.32"
+    ],
+    "d-l5a": [
+      "5",
+      "6",
+      "section*.28"
+    ],
+    "d-l5b": [
+      "5",
+      "6",
+      "section*.29"
+    ],
+    "d-pf2": [
+      "3",
+      "4",
+      "section*.15"
+    ],
+    "d-phi": [
+      "4",
+      "5",
+      "section*.22"
+    ],
+    "d-phipf": [
+      "4",
+      "5",
+      "section*.23"
+    ],
+    "d-pi": [
+      "4",
+      "5",
+      "section*.20"
+    ],
+    "d-pin": [
+      "1",
+      "2",
+      "section*.6"
+    ],
+    "d-prop": [
+      "2",
+      "4",
+      "section*.14"
+    ],
+    "d-ptheta": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "d-rho": [
+      "4",
+      "5",
+      "section*.18"
+    ],
+    "d-s": [
+      "4",
+      "5",
+      "section*.21"
+    ],
+    "d-sigma": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "d-sigp": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "d-spin": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "d-st": [
+      "5",
+      "6",
+      "section*.26"
+    ],
+    "d-star": [
+      "1",
+      "2",
+      "section*.2"
+    ],
+    "d-thm": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "d-three": [
+      "4",
+      "6",
+      "section*.25"
+    ],
+    "d-tree": [
+      "2",
+      "3",
+      "section*.9"
+    ],
+    "d-u": [
+      "5",
+      "7",
+      "section*.30"
+    ],
+    "s1": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s2": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "s3": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "s4": [
+      "4",
+      "4",
+      "section.4"
+    ],
+    "s5": [
+      "5",
+      "6",
+      "section.5"
+    ],
+    "s6": [
+      "6",
+      "7",
+      "section.6"
+    ]
+  },
+  "pdf": "dc916d9dfa3be3fad8cdc383b5bdb25910f4947cf32e28efff7b1091ad68be1b",
+  "review": {
+    "items": {
+      "70:F'": {
+        "reason": "the derivative of the series F",
+        "row": 36
+      },
+      "70:G_m": {
+        "reason": "the conditional expectation G with index m",
+        "row": 47
+      },
+      "70:G_{n+1}": {
+        "reason": "the conditional expectation G with index n plus one",
+        "row": 47
+      },
+      "70:Z_{1,n}": {
+        "reason": "the coefficient Z with b equal to one and u equal to n",
+        "row": 38
+      },
+      "70:Z_{2,m}": {
+        "reason": "the coefficient Z with b two and u equal to m",
+        "row": 38
+      },
+      "70:Z_{2,n-1}": {
+        "reason": "the coefficient Z with b two and u equal to n minus one",
+        "row": 38
+      },
+      "70:\\mathbbC^2": {
+        "reason": "the standard complex plane, the state space of one spin",
+        "row": 0
+      },
+      "70:\\mathbbE_{\\rho_n}": {
+        "reason": "expectation under the tilted law with index n",
+        "row": 43
+      },
+      "70:\\mathbbZ^3": {
+        "reason": "the standard cubic lattice, mentioned once in the history",
+        "row": 0
+      },
+      "70:\\mu_{n-1}": {
+        "reason": "the expectation mu with index n minus one",
+        "row": 44
+      },
+      "70:\\pi_{\\theta'}": {
+        "reason": "the law of N at the second weight",
+        "row": 48
+      },
+      "70:\\rho_{m+1}": {
+        "reason": "the tilted law with index m plus one",
+        "row": 43
+      },
+      "70:\\theta^2": {
+        "reason": "the square of the cycle weight",
+        "row": 12
+      },
+      "70:\\theta^{c(\\sigma)}": {
+        "reason": "the cycle weight theta raised to the number of cycles",
+        "row": 12
+      },
+      "70:\\theta^{n_D}": {
+        "reason": "the cycle weight theta raised to the number of cycles avoiding the pin set",
+        "row": 12
+      },
+      "70:a_I": {
+        "reason": "the ratio a evaluated at the random index I",
+        "row": 42
+      },
+      "70:a_J": {
+        "reason": "the ratio a evaluated at the random index J",
+        "row": 42
+      },
+      "70:a_k": {
+        "reason": "the ratio a evaluated at the summation index k",
+        "row": 42
+      },
+      "70:d^2": {
+        "reason": "the square of the number of leaves in the cited scaling",
+        "row": 1
+      },
+      "70:e^{-dt}": {
+        "reason": "exponential factor in the Poisson law of the number of rings by time t",
+        "row": 6
+      },
+      "70:e^{-t}": {
+        "reason": "the value of q, defined in that row",
+        "row": 23
+      },
+      "70:g_{\\theta'}": {
+        "reason": "the same integrand at the second weight",
+        "row": 65
+      },
+      "70:l_1": {
+        "reason": "the first of the cycle lengths listed in that row",
+        "row": 28
+      },
+      "70:l_m": {
+        "reason": "the last of the cycle lengths listed in that row",
+        "row": 28
+      },
+      "70:p^i": {
+        "reason": "a power of p inside a binomial series",
+        "row": 23
+      },
+      "70:p^n": {
+        "reason": "the power of p counting edges that have rung",
+        "row": 23
+      },
+      "70:q^2": {
+        "reason": "the square of the number q",
+        "row": 23
+      },
+      "70:q^l": {
+        "reason": "the power of q for a cycle of length l",
+        "row": 23
+      },
+      "70:q^{\\lvertk\\rvert}": {
+        "reason": "a power of q with a cycle length as exponent",
+        "row": 23
+      },
+      "70:q^{d-n}": {
+        "reason": "the power of q counting edges that have not rung",
+        "row": 23
+      },
+      "70:s": {
+        "reason": "a local summation value used only inside the proof of Lemma 5(a)",
+        "row": 0
+      },
+      "70:s_N": {
+        "reason": "the conditional probability s evaluated at the random number N",
+        "row": 50
+      },
+      "70:t^r": {
+        "reason": "a power of the time t in an exponential generating function",
+        "row": 6
+      },
+      "70:w^2": {
+        "reason": "the square of the formal variable w",
+        "row": 34
+      },
+      "70:w^l": {
+        "reason": "a power of the formal variable w",
+        "row": 34
+      },
+      "70:w^n": {
+        "reason": "a power of w whose coefficient is extracted in the derivative",
+        "row": 34
+      },
+      "70:w^{n+1}": {
+        "reason": "a power of w whose coefficient is extracted",
+        "row": 34
+      },
+      "70:x^{2j}": {
+        "reason": "the power of the formal variable in the series for log xi",
+        "row": 31
+      }
+    },
+    "source": "6457e29de9cb0ab11b7c07dc529926f91b9083b8c38cbca94edc28ea85af89c7"
+  },
+  "source": "6457e29de9cb0ab11b7c07dc529926f91b9083b8c38cbca94edc28ea85af89c7",
+  "version": "1.0"
+}

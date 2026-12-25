@@ -1,0 +1,392 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{graphicx,tikz}
+\usepackage{array,longtable,booktabs,placeins}
+\usepackage[hidelinks,bookmarks=true]{hyperref}
+\usepackage{xurl}
+
+\hypersetup{pdftitle={Monotonicity in the loop weight for the interchange process on a star},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\starfig}{%
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[every node/.style={circle,draw,inner sep=1.2pt,minimum size=15pt,font=\small}]
+  \node (o) at (0,0) {$o$};
+  \foreach \i/\a in {1/90,2/150,3/210,4/270,5/330,6/30}{\node (l\i) at (\a:1.8) {};}
+  \node at (90:1.8) {$y$};
+  \node at (30:1.8) {$z$};
+  \foreach \i in {1,2,6,4}{\draw[thick] (o) -- (l\i);}
+  \foreach \i in {3,5}{\draw[dashed] (o) -- (l\i);}
+\end{tikzpicture}
+\caption{The star $K_{1,6}$. Solid edges have rung before time $t$, so that $n=4$; a leaf on a dashed edge is fixed by $\sigma$.}
+\label{fig:star}
+\end{figure}}
+
+\newcommand{\papertitle}{Monotonicity in the loop weight for the interchange process on a star}
+\title{\papertitle}
+\author{Yitzchak Shmalo}
+\thanks{E-mail: yitzchak.shmalo@gmail.com.}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{60K35, 82B20, 05A05}
+\keywords{interchange process, random loop model, quantum Heisenberg ferromagnet, star transpositions}
+
+\begin{document}
+\pagestyle{plain}
+\begin{abstract}
+Reweight the interchange process on the star $K_{1,d}$, with all edge rates equal, by $\theta^{\#\text{cycles}}$. We show that for every time $t>0$ and every two distinct vertices, the probability that the two vertices lie on the same cycle is strictly decreasing in $\theta>0$. In particular it is smaller at $\theta=2$, the spin-1/2 Heisenberg ferromagnet, than at $\theta=1$, the interchange process itself. The proof rests on a theorem of Goulden and Jackson on factorisations into star transpositions.
+\end{abstract}
+\maketitle
+\markboth{MONOTONICITY IN THE LOOP WEIGHT ON A STAR}{MONOTONICITY IN THE LOOP WEIGHT ON A STAR}
+
+\section{Introduction}\label{s1}
+
+The interchange process attaches a clock to each edge of a graph and transposes the two ends of the edge when it rings. On the complete graph, Schramm \cite{rSch} proved that the large cycles of the resulting permutation have asymptotically the Poisson--Dirichlet law. On trees of high degree, Angel \cite{rAng} established infinite cycles, and Hammond \cite{rHam} a sharp transition for their appearance. Alon and Kozma \cite{rAK} expressed probabilities of long cycles on a general graph through the representation theory of the symmetric group, a method developed further by Berestycki and Kozma \cite{rBK}.
+
+T\'oth \cite{r10} showed that the spin-$\frac12$ Heisenberg ferromagnet is represented by this process with each configuration weighted by $2^{c(\sigma)}$, where $c(\sigma)$ is the number of cycles, and spin correlations then become probabilities that two vertices lie on the same cycle. Related loop representations exist for the antiferromagnet \cite{rAN} and for a family of quantum spin models \cite{rUel}. It is natural to ask how these probabilities change when $2$ is replaced by a general weight $\theta>0$. The results known for general $\theta$ do not decide this on a finite graph (Section~\hyperref[s2]{2}).
+
+\phantomsection\label{d-sigp}We prove that on a star with equal rates, the probability that two given vertices lie on the same cycle is strictly decreasing in $\theta$, for every number of leaves and every time $t>0$. The proof rests on the law of the permutation given the set $R$ of edges that have rung. Let $\sigma'$ be its restriction to the $n+1$ vertices these edges meet, where $n=\lvert R\rvert$, and let $q=e^{-t}$. Then
+\[
+\mathbb P(\sigma'=\pi\mid R)=\frac{\prod_{k}(1-q^{\lvert k\rvert})}{(1-q)\,(n+1)!},
+\]
+the product being over the cycles $k$ of $\pi$. The right side depends only on the cycle lengths, so the centre of the star plays no special role. It follows that raising $\theta$ has two effects which both lower the probability: for a given number of rung edges it becomes less likely that two vertices share a cycle, and the number of rung edges becomes stochastically smaller.
+
+The smallest case shows the statement. For one edge and the centre $o$ and leaf $x$,
+\[
+\mathbb P_\theta(o\sim x)=\frac{1-q^2}{1-q^2+\theta(1+q^2)},
+\]
+where $\mathbb P_\theta$ is the weighted law defined below.
+
+The transpositions of a star all move the centre; words in such transpositions, called star factorisations, were counted in minimal length by Pak \cite{rPak} in a special case and by Irving and Rattan \cite{r9} in general. Goulden and Jackson \cite{r8} counted them for every length, and F\'eray \cite{r6} gave another proof. The display above is a consequence of their formula (Proposition~\hyperref[d-prop]{2}). Explicit formulas follow (Section~\hyperref[s4]{4}), then four monotonicity properties (Section~\hyperref[s5]{5}) and the proof of the theorem (Section~\hyperref[s6]{6}). Numerical illustrations are in Section~\hyperref[sec:numerics]{7}, open problems in Section~\hyperref[sec:open]{8}, and a \hyperref[notation]{table of notation} is at the end.
+
+\phantomsection\label{d-star}Let $d\ge1$ and let $K_{1,d}$ be the star with centre $o$ and set of leaves $L$, $\lvert L\rvert=d$. Its vertex set is $V=L\cup\{o\}$.
+
+\phantomsection\label{d-sigma}Each edge carries a Poisson process of rate 1 on $[0,t]$, the processes being independent. At each ring of the edge $\{o,x\}$ one applies the transposition $(o\,x)$; the resulting product, taken in time order, is a random permutation $\sigma$ of $V$. A cycle of $\sigma$ may have length one, and $c(\sigma)$ denotes the number of cycles. We write $\mathbb P,\mathbb E$ for the law of this process, and $y\sim z$ for the event that $y$ and $z$ lie on the same cycle of $\sigma$.
+
+\phantomsection\label{d-ptheta}For $\theta>0$ let
+\[\mathbb P_\theta(A)=\frac{\mathbb E\big[1_A\,\theta^{c(\sigma)}\big]}{\mathbb E\big[\theta^{c(\sigma)}\big]} ,\]
+where $1_A$ is the indicator of $A$, and $\mathbb E_\theta$ is the expectation under $\mathbb P_\theta$.
+
+\begin{theorem}\phantomsection\label{d-thm}
+For every $d\ge1$, every $t>0$ and every two distinct vertices $y,z$ of $K_{1,d}$, the function $\theta\mapsto\mathbb P_\theta(y\sim z)$ is strictly decreasing on $(0,\infty)$.
+\end{theorem}
+
+\starfig
+
+\phantomsection\label{d-pin}The statement can be read with a pinned vertex. Let $D=\{y\}$, let $n_D=c(\sigma)-1$ be the number of cycles that do not meet $D$, and let $H$ be the event that the cycle of $z$ does not meet $D$. Weighting by $\theta^{n_D}$ gives the same measure $\mathbb P_\theta$, so Theorem 1 says that $\mathbb P_\theta(H)$ is strictly increasing in $\theta$, for one pin at any vertex and any other marked vertex.
+
+\phantomsection\label{d-spin}In spin language (Tóth \cite{r10}), take on $(\mathbb C^2)^{\otimes V}$ the Hamiltonian $\sum_{x\in L}(1-T_{ox})$, where $T_{ox}=2\,\mathbf S_o\cdot\mathbf S_x+\tfrac12$ exchanges the two spins, and inverse temperature $t$. Writing $\langle\cdot\rangle_t$ for the Gibbs state, one has $\langle S^3_yS^3_z\rangle_t=\tfrac14\,\mathbb P_2(y\sim z)$. Hence Theorem 1 gives, on the star,
+\[\langle S^3_yS^3_z\rangle_t<\tfrac14\,\mathbb P_1(y\sim z),\qquad t>0,\ y\ne z .\]
+
+\section{What was known}\label{s2}
+
+One may ask whether $\mathbb P_\theta(y\sim z)$ is nonincreasing in $\theta$ on every finite graph. The results recalled below do not decide this. They concern thresholds on large or infinite graphs, or compare the weighted model with an unweighted one of a different kind, and do not compare $\mathbb P_\theta(y\sim z)$ at two values of $\theta$ on a given finite graph.
+
+\phantomsection\label{d-cit}On the complete graph with time $t=\beta/n$, Björnberg \cite[Theorem 1.1]{r1} showed that for $\theta>1$ cycles of order $n$ occur when $\beta>\theta$. For integer $\theta\ge2$, \cite[Theorem 1.2]{r2} locates the transition of the free energy: it is at $\beta=2$ for $\theta=2$ and at $\beta=2\frac{\theta-1}{\theta-2}\log(\theta-1)$ for $\theta\ge3$, increasing in $\theta$. The colouring lemma of \cite[Lemma 2.1]{r1} holds on every graph and compares the weight $\theta>1$ with the weight $1$ on a random subset of space-time; the further step \cite[Lemma 2.2]{r1} is for the complete graph.
+
+\phantomsection\label{d-tree}On $d$-ary trees with $d$ large, Björnberg and Ueltschi \cite[Theorem 1.1]{r4} treat random loops in which each link (a ring of a clock) is a cross with weight $u$ or a bar with weight $1-u$. With $\beta=\theta\,(1/d+\alpha/d^2)$, the critical value of $\alpha$, for $\beta$ in this window near $\theta/d$, is $1-\theta u(1-u)-\theta^2(1-u)^2/6$. For crosses only ($u=1$) the threshold in $\beta$ is $\theta(1/d+1/d^2)$ up to higher order, again increasing in $\theta$. The same paper \cite[Section 2.2]{r4} uses a criterion of Holley type due to Georgii and Küneth \cite{r7} to dominate events that are increasing in the set of links by Poisson links of intensity multiplied by $\max(\theta,1/\theta)$. The events $\{y\sim z\}$ are not monotone in the links.
+
+For $\mathbb Z^3$, Barp, Barp, Briol and Ueltschi \cite{r5} state, as an expectation, that the critical value at weight $2$ is at least the one at weight $1$. Björnberg, Rosengren and Ryan \cite{r3} study complete bipartite graphs, of which the star is one, in the limit where both sides grow proportionally; the star is outside that regime.
+
+\phantomsection\label{d-d2}For small stars no theory is needed (for $d=1$ add a vertex fixed by $\sigma$). Suppose that all but two vertices $j,k$ of a finite set belong to a pin set $D$, and let $\sigma$ have any law. Let $a,b,c_1,c_2,f$ be the probabilities that respectively $j$ and $k$ are both fixed; $(j\,k)$ is a cycle; $j$ is fixed and $k$ lies on a cycle meeting $D$; $k$ is fixed and $j$ lies on a cycle meeting $D$; both lie on cycles meeting $D$. Then, after weighting by $\theta^{n_D}$, the probability that the cycle of $j$ misses $D$ is
+\[\frac{\theta^2a+\theta(b+c_1)}{\theta^2a+\theta(b+c_1+c_2)+f},\]
+and the numerator of its derivative is $\theta^2ac_2+2\theta af+(b+c_1)f\ge0$. So for $d\le2$ monotonicity, not necessarily strict, holds for a general reason. The theorem adds something for $d\ge3$.
+
+\section{The permutation given the edges that have rung}\label{s3}
+
+\phantomsection\label{d-R}Put $q=e^{-t}$ and $p=1-q$. Let $R\subseteq L$ be the set of leaves whose edge has rung at least once. The leaves belong to $R$ independently with probability $p$. Put $N=\lvert R\rvert$ and, on $\{N=n\}$, $V'=R\cup\{o\}$, a set of $n+1$ points. Every leaf outside $R$ is fixed by $\sigma$, and $\sigma$ preserves $V'$. We write $\lvert k\rvert$ for the length of a cycle $k$.
+
+\phantomsection\label{d-GJ}We use the following case of \cite[Theorem 1.1]{r8}. Let $\pi$ be a permutation of a set of $M$ points with cycle lengths $l_1,\dots,l_m$, and fix one of the points as pivot. Consider words of length $r$ in the transpositions that exchange the pivot with another point. Let $a_r$ be the number of such words that use each of these $M-1$ transpositions at least once and have product $\pi$. Then
+\[\sum_{r\ge0}a_r\frac{t^r}{r!}=\frac1{M!}\,\prod_{i=1}^m 2\sinh\frac{l_it}{2}\;\Big(2\sinh\frac t2\Big)^{M-2}.\qquad(3.1)\]
+
+\phantomsection\label{d-GJ2}In \cite{r8} the statement reads as follows. Let $\xi(x)=2x^{-1}\sinh(x/2)$ and $\log\xi(x)=\sum_{j\ge1}\xi_{2j}x^{2j}$. The number $a_r$ vanishes unless $r=M+m-2+2g$ for an integer $g\ge0$, and then $a_r=(r!/M!)\,l_1\cdots l_m\,Q_g$, where $Q_g$ is given there as a polynomial in the power sums of the $l_i$ which amounts to
+\[\sum_{g\ge0}Q_gx^{2g}=\exp\Big(\sum_{j\ge1}\xi_{2j}\,\big(l_1^{2j}+\dots+l_m^{2j}+M-2\big)x^{2j}\Big)=\xi(x)^{M-2}\prod_{i=1}^m\xi(l_ix).\]
+Multiplying $a_r$ by $t^r/r!$ and summing over $g$ gives (3.1). The order in which a word is multiplied does not affect $a_r$, since reversing a word preserves the letters used and is a bijection from the words with product $\pi$ in one order of multiplication to those with product $\pi$ in the other. For the smallest value of $r$, the fact that $a_r$ depends only on the cycle type of $\pi$, although the pivot plays a special role, is due to Irving and Rattan \cite{r9}. Another proof of the general formula is due to Féray \cite{r6}.
+
+\begin{proposition}\phantomsection\label{d-prop}
+Given $R$, with $N=n$, for every permutation $\pi$ of $V'$,
+\[\mathbb P\big(\sigma\vert_{V'}=\pi\,\big\vert\,R\big)=\frac{\prod_{k}(1-q^{\lvert k\rvert})}{p\,(n+1)!},\]
+the product being over the cycles $k$ of $\pi$.
+\end{proposition}
+
+\begin{proof}\phantomsection\label{d-pf2} Fix $A\subseteq L$ with $\lvert A\rvert=n$ and a permutation $\pi$ of $A\cup\{o\}$. The number of rings is Poisson with parameter $dt$, and each ring is on an edge chosen uniformly and independently. So a given word of $r$ transpositions $(o\,x)$, $x\in L$, occurs with probability $e^{-dt}t^r/r!$. The event $\{R=A,\ \sigma\vert_{V'}=\pi\}$ consists of the words that use exactly the letters $(o\,x)$, $x\in A$, and have product $\pi$. Its probability is therefore $e^{-dt}\sum_ra_rt^r/r!$, with $M=n+1$ and pivot $o$. Since $2\sinh(lt/2)=q^{-l/2}(1-q^l)$, the lengths $l_i$ add up to $n+1$, and $2\sinh(t/2)=q^{-1/2}p$, formula (3.1) gives
+\[\mathbb P(R=A,\ \sigma\vert_{V'}=\pi)=\frac{q^{d-n}\,p^{n-1}}{(n+1)!}\prod_i(1-q^{l_i}).\]
+Divide by $\mathbb P(R=A)=p^nq^{d-n}$.
+\end{proof}
+
+Thus, given $R$, the law of $\sigma$ on $V'$ is invariant under conjugation by all permutations of $V'$: the centre plays no special role.
+
+\section{Explicit formulas}\label{s4}
+
+\phantomsection\label{d-F}Let $[w^u]$ denote the coefficient of $w^u$ in a formal power series, let $(x)_i=x(x+1)\cdots(x+i-1)$, and let
+\[F(w)=\Big(\frac{1-qw}{1-w}\Big)^{\theta},\qquad F'(w)=\theta p\,(1-qw)^{\theta-1}(1-w)^{-\theta-1}.\]
+
+\begin{lemma}\phantomsection\label{d-Z}
+For integers $u,b\ge0$ and real $\theta$, let $Z_{b,u}(\theta)=[w^u]\,(1-qw)^{\theta-1}(1-w)^{-\theta-b}$, and let $I$ be binomial with parameters $(u,p)$. Then
+\[Z_{b,u}(\theta)=\binom{u+b}{b}\,\mathbb E\Big[\frac{(\theta+b)_I}{(b+1)_I}\Big].\]
+\end{lemma}
+
+\begin{proof}Since $1-w=(1-qw)-pw$,
+\[(1-w)^{-\theta-b}=\sum_{i\ge0}\frac{(\theta+b)_i}{i!}\,p^iw^i\,(1-qw)^{-\theta-b-i}.\]
+Hence $Z_{b,u}(\theta)=\sum_{i\le u}\frac{(\theta+b)_i}{i!}p^i\,[w^{u-i}](1-qw)^{-b-1-i}$. The last coefficient equals $\binom{u+b}{u-i}q^{u-i}$, and $\binom{u+b}{u-i}=\binom{u+b}{b}\binom ui\frac{i!}{(b+1)_i}$.
+\end{proof}
+
+\phantomsection\label{d-rho}Set $a_i=(\theta+1)_i/(2)_i$. For $m\ge0$ let $\rho_m$ be the probability measure on $\{0,\dots,m\}$ with
+\[\rho_m(i)\ \propto\ \binom mi p^iq^{m-i}a_i,\]
+and let $\mathbb E_{\rho_m}$ be the expectation with $I$ distributed as $\rho_m$. Put $\mu_m=\mathbb E_{\rho_m}\big[1/(I+2)\big]$. Then $0<\mu_m\le\frac12$, and $\mu_0=\frac12$.
+
+\phantomsection\label{d-G}\emph{The law of $N$.} Let $G_n(\theta)=\mathbb E[\theta^{c(\sigma\vert_{V'})}\mid R]$ for $N=n$. By Proposition 2 and the exponential formula,
+\[\sum_{M\ge0}\frac{w^M}{M!}\sum_{\pi\in\mathfrak S_M}\prod_{k}\theta(1-q^{\lvert k\rvert})=\exp\Big(\theta\sum_{l\ge1}\frac{(1-q^l)w^l}{l}\Big)=F(w),\]
+where $\mathfrak S_M$ is the symmetric group on $M$ points. So $G_n(\theta)=[w^{n+1}]F/p$. Since $[w^{n+1}]F=[w^n]F'/(n+1)$, Lemma 3 with $b=1$ gives
+\[G_n(\theta)=\frac{\theta\,Z_{1,n}(\theta)}{n+1}=\theta\,\mathbb E[a_J]>0,\qquad J\sim\mathrm{Bin}(n,p).\qquad(4.1)\]
+
+\phantomsection\label{d-pi}Since $c(\sigma)=d-n+c(\sigma\vert_{V'})$, it follows that under $\mathbb P_\theta$ the variable $N$ has the law
+\[\pi_\theta(n)\ \propto\ \binom dn p^n(q\theta)^{d-n}\,G_n(\theta),\qquad0\le n\le d,\qquad(4.2)\]
+that $R$ is uniform among the subsets of $L$ of size $N$, and that given $R$ the law of $\sigma\vert_{V'}$ is proportional to $\prod_k\theta(1-q^{\lvert k\rvert})$. Note that $\pi_\theta(n)>0$ for every $n\in\{0,\dots,d\}$, because $0<p<1$.
+
+\phantomsection\label{d-s}\emph{Two points on one cycle.} For $n\ge1$ and $x\in R$ let $s_n=\mathbb P_\theta(o\sim x\mid R)$. Since the conditional law is a class function on the permutations of $V'$, $s_n$ is also the conditional probability that any two distinct points of $V'$ share a cycle.
+
+\begin{lemma}\phantomsection\label{d-phi}
+For $n\ge1$, $s_n=\varphi(\theta,\mu_{n-1})$, where
+\[\varphi(\theta,\mu)=\frac{1+(\theta(2-p)-p)\,\mu}{(\theta+1)\,\big(1+p(\theta-1)\mu\big)}.\]
+\end{lemma}
+
+\begin{proof}\phantomsection\label{d-phipf} The sum of $s_n$ over $x\in R$ is the expected number of points other than $o$ on the cycle $C$ of $o$, so $n s_n=\mathbb E_\theta[\lvert C\rvert-1\mid R]$. There are $n!/(n+1-l)!$ ways to form a cycle of length $l$ through $o$ in $V'$, such a cycle has weight $\theta(1-q^l)$, and the permutations of the remaining points have total weight $(n+1-l)!\,[w^{n+1-l}]F$. The total weight of all permutations of $V'$ is $(n+1)!\,[w^{n+1}]F=n!\,[w^n]F'$. Since $\sum_l(l-1)w^l=w^2/(1-w)^2$,
+\[ns_n=\frac{\theta\,[w^{n+1}]\Big\{F(w)\Big(\dfrac{w^2}{(1-w)^2}-\dfrac{q^2w^2}{(1-qw)^2}\Big)\Big\}}{[w^n]F'(w)} .\]
+Now
+\[(1-qw)^2-q^2(1-w)^2=(1-q)(1+q-2qw)=p\,\big((1-qw)+q(1-w)\big),\]
+so that
+\[\frac1{(1-w)^2}-\frac{q^2}{(1-qw)^2}=p\,\Big(\frac{1}{(1-w)^2(1-qw)}+\frac{q}{(1-w)(1-qw)^2}\Big).\]
+Multiply by $F$, take the coefficient of $w^{n-1}$ and use $[w^n]F'=\theta p\,Z_{1,n}(\theta)$. This gives
+\[ns_n=\frac{Z_{2,n-1}(\theta)+q\,Z_{2,n-1}(\theta-1)}{Z_{1,n}(\theta)}.\qquad(4.3)\]
+
+\leavevmode\phantomsection\label{d-B}Let $m=n-1$ and $I\sim\mathrm{Bin}(m,p)$. From $(3)_I=(2)_I\,(I+2)/2$ and $(\theta+2)_I=(\theta+1)_I\,(\theta+1+I)/(\theta+1)$ we get, by Lemma 3,
+\[Z_{2,m}(\theta)=\binom{m+2}2\,\mathbb E\Big[\frac{(\theta+2)_I}{(3)_I}\Big]=\binom{m+2}2\,\mathbb E\Big[a_I\,\frac{2\,(\theta+1+I)}{(\theta+1)(I+2)}\Big],\]
+\[Z_{2,m}(\theta-1)=\binom{m+2}2\,\mathbb E\Big[\frac{(\theta+1)_I}{(3)_I}\Big]=\binom{m+2}2\,\mathbb E\Big[a_I\,\frac{2}{I+2}\Big].\]
+As $\theta+1+I+q(\theta+1)=(I+2)+\theta(2-p)-p$ and $2\binom{m+2}2=n(n+1)$,
+\[Z_{2,m}(\theta)+qZ_{2,m}(\theta-1)=\frac{n(n+1)}{\theta+1}\,\mathbb E[a_I]\,\big(1+(\theta(2-p)-p)\,\mu_m\big).\qquad(4.4)\]
+For the denominator write $J=I+B$, where $B$ is a Bernoulli variable of parameter $p$ independent of $I$. Since $a_{i+1}/a_i=(\theta+1+i)/(i+2)=1+(\theta-1)/(i+2)$,
+\[\mathbb E[a_J]=\mathbb E\Big[a_I\Big(q+p\,\frac{a_{I+1}}{a_I}\Big)\Big]=\mathbb E[a_I]\,\big(1+p(\theta-1)\mu_m\big),\]
+hence by (4.1)
+\[Z_{1,n}(\theta)=(n+1)\,\mathbb E[a_I]\,\big(1+p(\theta-1)\mu_m\big).\qquad(4.5)\]
+Dividing (4.4) by (4.5) and by $n$ gives the lemma.
+\end{proof}
+
+For $n=1$ this reads $s_1=(1+q)/(1+q+\theta p)$. This agrees with the direct computation on a single edge, where the probabilities that the edge has rung and $\sigma$ is the identity or the transposition are $(1-q)^2/2$ and $(1-q^2)/2$, with weights $\theta^2$ and $\theta$.
+
+\phantomsection\label{d-three}\emph{Three averages.} A leaf outside $R$ is alone on its cycle. Since $R$ is uniform given $N$, for distinct leaves $x,y$,
+\[\mathbb P_\theta(o\sim x)=\frac1d\,\mathbb E_{\pi_\theta}[N s_N],\qquad\mathbb P_\theta(x\sim y)=\frac1{d(d-1)}\,\mathbb E_{\pi_\theta}[N(N-1)s_N],\qquad(4.6)\]
+the integrands being $0$ for $N=0$.
+
+\section{Four monotonicity properties}\label{s5}
+
+\phantomsection\label{d-st}For laws $\lambda,\lambda'$ on the integers we write $\lambda\preceq\lambda'$ for the stochastic order, that is, $\lambda([k,\infty))\le\lambda'([k,\infty))$ for all $k$. It holds when $\lambda'(i)/\lambda(i)$ is nondecreasing on the union of the supports (the ratio being $+\infty$ where $\lambda(i)=0$ at the upper end).
+
+\begin{lemma}\phantomsection\label{d-l5}
+(a) $\rho_m\preceq\rho_{m+1}$, and $\rho_{m+1}$ is stochastically below the law of $I+1$ with $I\sim\rho_m$.
+
+(b) For every $n\ge1$, $s_n$ is strictly decreasing in $\theta$.
+
+(c) $ns_n$ is strictly increasing in $n\ge0$ (it is $0$ for $n=0$).
+
+(d) $\pi_{\theta'}\preceq\pi_\theta$ for $\theta<\theta'$.
+\end{lemma}
+
+\begin{proof}\phantomsection\label{d-l5a} (a) On $\{0,\dots,m\}$ the ratio $\rho_{m+1}(i)/\rho_m(i)$ is proportional to $1/(m+1-i)$, which increases with $i$, and the only further point $m+1$ of the support of $\rho_{m+1}$ is above all the others. This gives the first claim. For the second, compare the laws of $S=m-I$ under $\rho_m$ and $S'=m+1-I$ under $\rho_{m+1}$. For $0\le s\le m$, with $k=m-s$, the ratio $\mathbb P(S'=s)/\mathbb P(S=s)$ is proportional to
+\[\frac{a_{k+1}}{(k+1)\,a_k}=\frac{\theta+k+1}{(k+1)(k+2)},\]
+which decreases with $k$ because $(\theta+k+1)(k+3)-(\theta+k+2)(k+1)=2\theta+k+1>0$. So the ratio increases with $s$, and again the further point $s=m+1$ is at the top. Hence $S\preceq S'$, which is the claim.
+
+\phantomsection\label{d-l5b}(b) By Lemma 4, $s_n=\varphi(\theta,\mu)$ with $\mu=\mu_{n-1}$. First, $\mu_m$ is nonincreasing in $\theta$: for $\theta'>\theta$ the ratio $a_i(\theta')/a_i(\theta)=\prod_{j=1}^i(\theta'+j)/(\theta+j)$ increases with $i$, so $\rho_m$ increases stochastically with $\theta$, while $1/(i+2)$ decreases. Second, $\varphi$ is nondecreasing in $\mu$; indeed the sign of $\partial_\mu\varphi$ is that of
+\[\big(\theta(2-p)-p\big)-p(\theta-1)=2\theta q>0.\]
+Third, $\varphi$ is strictly decreasing in $\theta$ at fixed $\mu\in(0,\frac12]$: with $\alpha=1-p\mu>0$, $A=(2-p)\mu$ and $B=p\mu>0$ one has $\varphi=(\alpha+A\theta)/\big((\theta+1)(\alpha+B\theta)\big)$ and
+\[\partial_\theta\log\varphi=\frac{A-\alpha}{(\alpha+A\theta)(\theta+1)}-\frac{B}{\alpha+B\theta}<0,\]
+since $A-\alpha=2\mu-1\le0$. Therefore, writing $\mu(\theta)$ for $\mu_{n-1}$, for $\theta<\theta'$,
+\[\varphi(\theta',\mu(\theta'))\le\varphi(\theta',\mu(\theta))<\varphi(\theta,\mu(\theta)).\]
+
+\phantomsection\label{d-u}(c) Let $u_n=\mathbb E_{\rho_n}\big[(n-I)/(I+2)\big]$. For $n\ge1$, Lemma 4 gives, with $\mu=\mu_{n-1}$,
+\[(\theta+1)\,ns_n=n+2\theta\,\frac{nq\mu}{1+p(\theta-1)\mu}.\]
+The fraction equals $u_n$: since $\binom ni(n-i)=n\binom{n-1}i$, the numerator of $u_n$ before normalisation is $nq\,\mathbb E[a_I/(I+2)]=nq\,\mu\,\mathbb E[a_I]$ with $I\sim\mathrm{Bin}(n-1,p)$, and the normalising constant is $\mathbb E[a_J]=\mathbb E[a_I](1+p(\theta-1)\mu)$ as in (4.5). So
+\[(\theta+1)\,ns_n=n+2\theta u_n,\qquad(5.1)\]
+which also holds for $n=0$. Next, using $\binom ni(n-i)=\binom n{i+1}(i+1)$, then $k=i+1$ and $a_{k-1}/(k+1)=a_k/(\theta+k)$,
+\[\sum_{i<n}\binom nip^iq^{n-i}a_i\,\frac{n-i}{i+2}=\frac qp\sum_{k=1}^n\binom nkp^kq^{n-k}a_k\,\frac{k}{\theta+k}.\]
+The term $k=0$ may be added, and therefore $u_n=(q/p)\,\mathbb E_{\rho_n}\big[I/(I+\theta)\big]$. The function $i\mapsto i/(i+\theta)$ is increasing, so $u_n$ is nondecreasing in $n$ by (a), and (5.1) gives the claim.
+
+\phantomsection\label{d-e}(d) By (4.2),
+\[\frac{\pi_\theta(n+1)}{\pi_\theta(n)}=C_n\,\frac{G_{n+1}(\theta)}{\theta\,G_n(\theta)}\]
+with $C_n>0$ independent of $\theta$. It is enough to show that $\theta\,\partial_\theta\log G_{n+1}-\theta\,\partial_\theta\log G_n<1$. Let $e(i)=\sum_{j=0}^i\theta/(\theta+j)$. By (4.1), $G_m=\theta\,\mathbb E[a_I]$ with $I\sim\mathrm{Bin}(m,p)$, and $\theta\,\partial_\theta\log a_i=e(i)-1$; hence $\theta\,\partial_\theta\log G_m=\mathbb E_{\rho_m}e(I)$. The function $e$ is increasing and $e(i+1)-e(i)=\theta/(\theta+i+1)<1$. By the second part of (a),
+\[\mathbb E_{\rho_{n+1}}e(I)\le\mathbb E_{\rho_n}e(I+1)<\mathbb E_{\rho_n}e(I)+1.\qquad\square\]
+
+\section{Proof of Theorem 1}\label{s6}
+
+\phantomsection\label{d-g}Let $g_\theta(n)=ns_n$ if one of the two vertices is $o$, and $g_\theta(n)=n(n-1)s_n=(n-1)\,(ns_n)$ if both are leaves (then $d\ge2$), with $g_\theta(0)=0$. By Lemma 5(c), $g_\theta$ is nonnegative and nondecreasing in $n$. By Lemma 5(b), $g_{\theta'}(n)\le g_\theta(n)$ for $\theta<\theta'$, with strict inequality for $n\ge1$ in the first case and for $n\ge2$ in the second. Such values of $n$ have positive probability under $\pi_{\theta'}$. Hence, by Lemma 5(d),
+\[\mathbb E_{\pi_{\theta'}}g_{\theta'}(N)<\mathbb E_{\pi_{\theta'}}g_\theta(N)\le\mathbb E_{\pi_\theta}g_\theta(N).\]
+The theorem follows from (4.6).
+\end{proof}
+
+\section{Numerical illustration}\label{sec:numerics}
+For $d\le 6$ the law of $\sigma$ at time $t$ can be computed on the symmetric group of the $d+1$ vertices by uniformisation of the random walk generated by the transpositions $(o\,x)$. This computation does not use the formulas of Section~\hyperref[s4]{4}. For $d=1$ it agrees with
+\[
+\mathbb P_\theta(o\sim x)=\frac{1-q^2}{1-q^2+\theta(1+q^2)},\qquad q=e^{-t},
+\]
+and the figures below show its output. Figure~\ref{fig:theta} shows the two probabilities of the theorem as functions of $\theta$, and Figure~\ref{fig:d} compares the interchange process, $\theta=1$, with the Heisenberg weight $\theta=2$ as the number of leaves grows. Figure~\ref{fig:rung} shows the law $\pi_\theta$ of the number of edges that have rung, which enters through \hyperref[d-pi]{(4.2)}.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_theta.pdf}
+\caption{The probabilities of the two kinds of pairs of vertices as functions of $\theta$, for $d=5$. Here $o$ is the centre and $x,y$ are leaves.}
+\label{fig:theta}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_time.pdf}
+\caption{The same probabilities as functions of $t$, for $d=5$. The theorem makes no statement about the dependence on $t$.}
+\label{fig:time}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_d.pdf}
+\caption{The probabilities at $t=1$ as functions of the number of leaves, for $\theta=1$ and $\theta=2$.}
+\label{fig:d}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.5\textwidth]{fig_rung.pdf}
+\caption{The law $\pi_\theta$ of the number of rung edges, for $d=6$ and $t=0.5$.}
+\label{fig:rung}
+\end{figure}
+
+\FloatBarrier
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Is $\mathbb P_\theta(y\sim z)$ nonincreasing in $\theta$ on every finite graph? The step that fails is Proposition~\hyperref[d-prop]{2}: its proof uses the formula of Goulden and Jackson, which is special to transpositions sharing one point, and for the other graphs the conditional law of $\sigma$ is not known to be a class function.
+\item Does the monotonicity persist on a star with unequal rates on its edges, when $d\ge3$? The proof stops at Proposition~\hyperref[d-prop]{2}, because formula \hyperref[d-GJ]{(3.1)} applies when all letters of a word are weighted alike.
+\item Is the probability that the cycle of a marked vertex avoids a pin set $D$ increasing in $\theta$ under the weight $\theta^{n_D}$, when $D$ has two or more vertices and at least three vertices lie outside $D$? The weight is then not proportional to $\theta^{c(\sigma)}$. Proposition~\hyperref[d-prop]{2} still holds, but the explicit formulas of Section~\hyperref[s4]{4}, on which the four monotonicity properties rest, use the weight $\theta^{c(\sigma)}$, and no monotone expressions are known to us for $\theta^{n_D}$.
+\item What is the dependence on $\theta$ for two points of space-time at different times? The permutation at one time no longer determines the event, which depends on the permutation up to the earlier time and the one between the two times. Proposition~\hyperref[d-prop]{2} gives the law of their product only.
+\item Is $\mathbb P_\theta(y\sim z)$ nondecreasing in $t$ on the star for every $\theta>0$? Figure~\ref{fig:time} and the same computation for $d\le 6$ show no decrease at the values sampled. For integer $\theta\ge2$ and a leaf $x$, the probability $\mathbb P_\theta(o\sim x)$ is nondecreasing for a general reason. In this case $\theta^{c(\sigma)}$ is the trace of $\sigma$ permuting the factors of the $(d+1)$-fold tensor power of a complex vector space of dimension $\theta$. Hence $e^{dt}$ times the unweighted mean of $\theta^{c(\sigma)}$ is the trace of the exponential of $t$ times a symmetric matrix, the sum of the $d$ transposition operators. Its logarithm is convex in $t$, and the derivative of the logarithm is $d\,\bigl(\theta\,\mathbb P_\theta(o\sim x)+\theta^{-1}(1-\mathbb P_\theta(o\sim x))\bigr)$. This says nothing about two leaves, which are not joined by an edge, or about non-integer $\theta$. The proof of the theorem compares two values of $\theta$ at one time only.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. Claude (Anthropic) and Codex (OpenAI) agents both build and use Math Brain. The work in this paper was carried out by Claude agents connected to it, under the author's direction.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The author's research was also supported by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{\large Declaration of generative AI and AI-assisted technologies}
+The research reported here was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Claude agents (Anthropic) running the model Claude Sonnet 5.6 derived the proofs, checked them and the cited statements in separate passes, ran the computations, drew the figures and wrote the text. Claude Fable 5.2 explored proof approaches to the question in earlier attempts. The work was done between 23 and 25 December 2026. Separate agents worked out the proof, refereed it, wrote the account of it and read that account without the earlier working notes. The numerical check computes the law of the permutation on the star with at most six leaves by uniformisation in floating-point arithmetic, independently of the proof; its script is distributed with the source of this paper. No interactive theorem prover was used. The mathematics rests on earlier human work: the representation of T\'oth \cite{r10}, from which the question comes, and the counting of star factorisations by Goulden and Jackson \cite{r8}, on which Proposition~\hyperref[d-prop]{2} depends. What is new here, as far as the authors cited and our searches show, is the monotonicity in $\theta$ on the star. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\section*{Code and data availability}
+{\sloppy The source of this paper and the script \texttt{figs.py}, which draws the figures from exact computations on small stars, are available at \url{https://github.com/yspennstate/interchange-star-loop-weight}. No observational data were generated or analysed. The research methodology is documented at \url{https://github.com/yspennstate/math-brain-public}, and Math Brain is described in the paper at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.\par}
+
+\begin{thebibliography}{99}
+\bibitem{r1} J. E. Björnberg, Large cycles in random permutations related to the Heisenberg model, \emph{Electron. Commun. Probab.} 20 (2015). \href{https://arxiv.org/abs/1505.06716}{arXiv:1505.06716}.
+\bibitem{r2} J. E. Björnberg, The free energy in a class of quantum spin systems and interchange processes, \emph{J. Math. Phys.} 57 (2016), 073303. \href{https://arxiv.org/abs/1512.06986}{arXiv:1512.06986}.
+\bibitem{r3} J. E. Björnberg, H. Rosengren, K. Ryan, Heisenberg models and Schur–Weyl duality, \emph{Adv. Appl. Math.} 151 (2023), 102572. \href{https://arxiv.org/abs/2201.10209}{arXiv:2201.10209}.
+\bibitem{r4} J. E. Björnberg, D. Ueltschi, Critical temperature of Heisenberg models on regular trees, via random loops, \emph{J. Stat. Phys.} 173 (2018), 1369–1385. \href{https://arxiv.org/abs/1803.11430}{arXiv:1803.11430}.
+\bibitem{r5} A. Barp, E. G. Barp, F.-X. Briol, D. Ueltschi, A numerical study of the 3D random interchange and random loop models, \emph{J. Phys. A} 48 (2015), 345002. \href{https://arxiv.org/abs/1505.00983}{arXiv:1505.00983}.
+\bibitem{r6} V. Féray, Partial Jucys–Murphy elements and star factorizations, \emph{European J. Combin.} 33 (2012), 189–198. \href{https://arxiv.org/abs/0904.4854}{arXiv:0904.4854}.
+\bibitem{r7} H.-O. Georgii, T. Küneth, Stochastic comparison of point random fields, \emph{J. Appl. Probab.} 34 (1997), 868–881.
+\bibitem{r8} I. P. Goulden, D. M. Jackson, Transitive powers of Young–Jucys–Murphy elements are central, \emph{J. Algebra} 321 (2009), 1826–1835. \href{https://arxiv.org/abs/0704.1100}{arXiv:0704.1100} (theorem number as in the arXiv version).
+\bibitem{r9} J. Irving, A. Rattan, Minimal factorizations of permutations into star transpositions, \emph{Discrete Math.} 309 (2009), 1435–1442. \href{https://arxiv.org/abs/math/0610640}{arXiv:math/0610640}.
+\bibitem{r10} B. Tóth, Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet, \emph{Lett. Math. Phys.} 28 (1993), 75–84.
+\bibitem{rSch} O. Schramm, Compositions of random transpositions, \emph{Israel J. Math.} 147 (2005), 221--243. \href{https://arxiv.org/abs/math/0404356}{arXiv:math/0404356}.
+\bibitem{rAng} O. Angel, Random infinite permutations and the cyclic time random walk, \emph{Discrete Math. Theor. Comput. Sci. Proc.} AC (2003), 9--16.
+\bibitem{rHam} A. Hammond, Sharp phase transition in the random stirring model on trees, \emph{Probab. Theory Related Fields} 161 (2015), 429--448. \href{https://arxiv.org/abs/1202.1322}{arXiv:1202.1322}.
+\bibitem{rAK} G. Alon, G. Kozma, The probability of long cycles in interchange processes, \emph{Duke Math. J.} 162 (2013), 1567--1585. \href{https://arxiv.org/abs/1009.3723}{arXiv:1009.3723}.
+\bibitem{rBK} N. Berestycki, G. Kozma, Cycle structure of the interchange process and representation theory, \emph{Bull. Soc. Math. France} 143 (2015), 265--281. \href{https://arxiv.org/abs/1205.4753}{arXiv:1205.4753}.
+\bibitem{rAN} M. Aizenman, B. Nachtergaele, Geometric aspects of quantum spin states, \emph{Comm. Math. Phys.} 164 (1994), 17--63. \href{https://arxiv.org/abs/cond-mat/9310009}{arXiv:cond-mat/9310009}.
+\bibitem{rUel} D. Ueltschi, Random loop representations for quantum spin systems, \emph{J. Math. Phys.} 54 (2013), 083301. \href{https://arxiv.org/abs/1301.0811}{arXiv:1301.0811}.
+\bibitem{rPak} I. Pak, Reduced decompositions of permutations in terms of star transpositions, generalized Catalan numbers and $k$-ary trees, \emph{Discrete Math.} 204 (1999), 329--335.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{notation}
+\begingroup\small\pdflinkmargin=0pt
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.455\textwidth}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}@{}}
+\toprule Symbol & Meaning & Section & Definition \\ \midrule \endhead
+\bottomrule \endfoot
+$d$ & number of leaves & \hyperref[s1]{\ref*{s1}} & star, \hyperref[d-star]{p.~\pageref*{d-star}} \\[3pt]
+$y,z$ & two distinct vertices of the star & \hyperref[s1]{\ref*{s1}} & \hyperref[d-thm]{Theorem 1}, p.~\pageref{d-thm} \\[3pt]
+$x$ & a leaf of the star & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$K_{1,d}$, $V$ & the star and its vertex set & \hyperref[s1]{\ref*{s1}} & star, \hyperref[d-star]{p.~\pageref*{d-star}} \\[3pt]
+$o$, $L$ & centre; set of leaves & \hyperref[s1]{\ref*{s1}} & star, \hyperref[d-star]{p.~\pageref*{d-star}} \\[3pt]
+$t$ & duration of the process (inverse temperature) & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$(o\,x)$ & transposition of the centre and the leaf $x$ & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$\sigma$ & the random permutation & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$c(\sigma)$ & number of cycles, fixed points included & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$\mathbb P$, $\mathbb E$ & law and expectation of the unweighted model (and of auxiliary independent variables) & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$y\sim z$ & $y$ and $z$ on the same cycle & \hyperref[s1]{\ref*{s1}} & process, \hyperref[d-sigma]{p.~\pageref*{d-sigma}} \\[3pt]
+$\theta$ & weight of a cycle & \hyperref[s1]{\ref*{s1}} & weighted law, \hyperref[d-ptheta]{p.~\pageref*{d-ptheta}} \\[3pt]
+$\mathbb P_\theta$, $\mathbb E_\theta$ & law and expectation weighted by $\theta^{c(\sigma)}$ & \hyperref[s1]{\ref*{s1}} & weighted law, \hyperref[d-ptheta]{p.~\pageref*{d-ptheta}} \\[3pt]
+$D$, $n_D$ & pin set; number of cycles not meeting it & \hyperref[s1]{\ref*{s1}} & pins, \hyperref[d-pin]{p.~\pageref*{d-pin}} \\[3pt]
+$H$ & the cycle of the marked vertex does not meet $D$ & \hyperref[s1]{\ref*{s1}} & pins, \hyperref[d-pin]{p.~\pageref*{d-pin}} \\[3pt]
+$\mathbf S_x$, $S^3_y$, $S^3_z$ & spin-1/2 operators at $x$; third components at $y$ and $z$ & \hyperref[s1]{\ref*{s1}} & spins, \hyperref[d-spin]{p.~\pageref*{d-spin}} \\[3pt]
+$T_{ox}$ & exchange of the spins at $o$ and $x$ & \hyperref[s1]{\ref*{s1}} & spins, \hyperref[d-spin]{p.~\pageref*{d-spin}} \\[3pt]
+$\langle\cdot\rangle_t$ & Gibbs state at inverse temperature $t$ & \hyperref[s1]{\ref*{s1}} & spins, \hyperref[d-spin]{p.~\pageref*{d-spin}} \\[3pt]
+$n$ (Section 2), $\beta$ & size of the complete graph; its time scale in the cited work & \hyperref[s2]{\ref*{s2}} & cited results, \hyperref[d-cit]{p.~\pageref*{d-cit}} \\[3pt]
+$u$, $\alpha$ (Section 2) & weight of crosses and tree parameter in the cited work & \hyperref[s2]{\ref*{s2}} & trees, \hyperref[d-tree]{p.~\pageref*{d-tree}} \\[3pt]
+$j,k$, $(j\,k)$ (Section 2) & the two vertices outside the pin set and their transposition & \hyperref[s2]{\ref*{s2}} & small stars, \hyperref[d-d2]{p.~\pageref*{d-d2}} \\[3pt]
+$a,b,c_1,c_2,f$ (Section 2) & probabilities of five configurations of $j,k$ & \hyperref[s2]{\ref*{s2}} & small stars, \hyperref[d-d2]{p.~\pageref*{d-d2}} \\[3pt]
+$q$, $p$ & $e^{-t}$ and $1-e^{-t}$ & \hyperref[s3]{\ref*{s3}} & rung set, \hyperref[d-R]{p.~\pageref*{d-R}} \\[3pt]
+$R$ & set of leaves whose edge has rung & \hyperref[s3]{\ref*{s3}} & rung set, \hyperref[d-R]{p.~\pageref*{d-R}} \\[3pt]
+$N$, $n$ & number of elements of $R$ and its value & \hyperref[s3]{\ref*{s3}} & rung set, \hyperref[d-R]{p.~\pageref*{d-R}} \\[3pt]
+$V'$ & $R$ together with $o$ & \hyperref[s3]{\ref*{s3}} & rung set, \hyperref[d-R]{p.~\pageref*{d-R}} \\[3pt]
+$k$ (cycle), $\lvert k\rvert$ & a cycle and its length & \hyperref[s3]{\ref*{s3}} & rung set, \hyperref[d-R]{p.~\pageref*{d-R}} \\[3pt]
+$\pi$, $M$, $l_i$, $m$ (in (3.1)) & a permutation, the number of points, its cycle lengths, the number of cycles & \hyperref[s3]{\ref*{s3}} & theorem used, \hyperref[d-GJ]{p.~\pageref*{d-GJ}} \\[3pt]
+$r$, $a_r$ & length of a word; number of words (distinct from $a_i$) & \hyperref[s3]{\ref*{s3}} & theorem used, \hyperref[d-GJ]{p.~\pageref*{d-GJ}} \\[3pt]
+$g$, $Q_g$, $\xi$ (in Section 3) & genus, coefficient and function in the cited genus formula & \hyperref[s3]{\ref*{s3}} & cited formula, \hyperref[d-GJ2]{p.~\pageref*{d-GJ2}} \\[3pt]
+$\xi_{2j}$ & coefficients of $\log\xi$ & \hyperref[s3]{\ref*{s3}} & cited formula, \hyperref[d-GJ2]{p.~\pageref*{d-GJ2}} \\[3pt]
+$A$ (in the proof of Proposition 2) & a fixed set of leaves & \hyperref[s3]{\ref*{s3}} & proof, \hyperref[d-pf2]{p.~\pageref*{d-pf2}} \\[3pt]
+$\sigma\vert_{V'}$ & restriction of $\sigma$ to $V'$ & \hyperref[s3]{\ref*{s3}} & \hyperref[d-prop]{Proposition 2}, p.~\pageref{d-prop} \\[3pt]
+$w$, $[w^u]$ & formal variable; coefficient of $w^u$ & \hyperref[s4]{\ref*{s4}} & series, \hyperref[d-F]{p.~\pageref*{d-F}} \\[3pt]
+$(x)_i$ & rising factorial & \hyperref[s4]{\ref*{s4}} & series, \hyperref[d-F]{p.~\pageref*{d-F}} \\[3pt]
+$F(w)$ & the generating function $((1-qw)/(1-w))^\theta$ & \hyperref[s4]{\ref*{s4}} & series, \hyperref[d-F]{p.~\pageref*{d-F}} \\[3pt]
+$u,b$ (Section 4) & nonnegative integers indexing $Z_{b,u}$ & \hyperref[s4]{\ref*{s4}} & \hyperref[d-Z]{Lemma 3}, p.~\pageref{d-Z} \\[3pt]
+$Z_{b,u}(\theta)$ & a coefficient of a product of powers & \hyperref[s4]{\ref*{s4}} & \hyperref[d-Z]{Lemma 3}, p.~\pageref{d-Z} \\[3pt]
+$I$ & auxiliary binomial variable, with the parameters stated where used & \hyperref[s4]{\ref*{s4}} & \hyperref[d-Z]{Lemma 3}, p.~\pageref{d-Z} \\[3pt]
+$J$, $B$ & the sum $I+B$ and an independent Bernoulli variable & \hyperref[s4]{\ref*{s4}} & proof of Lemma 4, \hyperref[d-B]{p.~\pageref*{d-B}} \\[3pt]
+$\mathrm{Bin}(n,p)$ & binomial law & \hyperref[s4]{\ref*{s4}} & law of $N$, \hyperref[d-G]{p.~\pageref*{d-G}} \\[3pt]
+$a_i$, $a_i(\theta)$ & the ratio $(\theta+1)_i/(2)_i$ & \hyperref[s4]{\ref*{s4}} & measures, \hyperref[d-rho]{p.~\pageref*{d-rho}} \\[3pt]
+$\rho_m$, $\mathbb E_{\rho_m}$ & tilted binomial law on $\{0,\dots,m\}$ and its expectation & \hyperref[s4]{\ref*{s4}} & measures, \hyperref[d-rho]{p.~\pageref*{d-rho}} \\[3pt]
+$\mu_m$ & the expectation $\mathbb E_{\rho_m}[1/(I+2)]$ & \hyperref[s4]{\ref*{s4}} & measures, \hyperref[d-rho]{p.~\pageref*{d-rho}} \\[3pt]
+$\mu$, $\mu(\theta)$ & the value of $\mu_{n-1}$ in use & \hyperref[s5]{\ref*{s5}} & proof of Lemma 5, \hyperref[d-l5b]{p.~\pageref*{d-l5b}} \\[3pt]
+$\mathfrak S_M$ & symmetric group on $M$ points & \hyperref[s4]{\ref*{s4}} & law of $N$, \hyperref[d-G]{p.~\pageref*{d-G}} \\[3pt]
+$G_n(\theta)$ & the conditional expectation $\mathbb E[\theta^{c(\sigma\vert_{V'})}\mid R]$ & \hyperref[s4]{\ref*{s4}} & law of $N$, \hyperref[d-G]{p.~\pageref*{d-G}} \\[3pt]
+$\pi_\theta$ & law of $N$ under $\mathbb P_\theta$ & \hyperref[s4]{\ref*{s4}} & (4.2), \hyperref[d-pi]{p.~\pageref*{d-pi}} \\[3pt]
+$\mathbb E_{\pi_\theta}$ & expectation with $N$ distributed by that law & \hyperref[s4]{\ref*{s4}} & averages, \hyperref[d-three]{p.~\pageref*{d-three}} \\[3pt]
+$s_n$ & conditional probability that two points of $V'$ share a cycle & \hyperref[s4]{\ref*{s4}} & definition, \hyperref[d-s]{p.~\pageref*{d-s}} \\[3pt]
+$\varphi(\theta,\mu)$ & the rational function giving $s_n$ & \hyperref[s4]{\ref*{s4}} & \hyperref[d-phi]{Lemma 4}, p.~\pageref{d-phi} \\[3pt]
+$C$ & cycle of $o$ & \hyperref[s4]{\ref*{s4}} & proof of Lemma 4, \hyperref[d-phipf]{p.~\pageref*{d-phipf}} \\[3pt]
+$x,y$ (in (4.6)) & two distinct leaves & \hyperref[s4]{\ref*{s4}} & averages, \hyperref[d-three]{p.~\pageref*{d-three}} \\[3pt]
+$\preceq$ & stochastic order & \hyperref[s5]{\ref*{s5}} & order, \hyperref[d-st]{p.~\pageref*{d-st}} \\[3pt]
+$\lambda,\lambda'$ & generic laws on the integers & \hyperref[s5]{\ref*{s5}} & order, \hyperref[d-st]{p.~\pageref*{d-st}} \\[3pt]
+$S$, $S'$ & $m-I$ and $m+1-I$ in the proof of Lemma 5(a) & \hyperref[s5]{\ref*{s5}} & proof of Lemma 5, \hyperref[d-l5a]{p.~\pageref*{d-l5a}} \\[3pt]
+$\alpha$, $A$, $B$ (in Lemma 5(b)) & the coefficients $1-p\mu$, $(2-p)\mu$, $p\mu$ & \hyperref[s5]{\ref*{s5}} & proof of Lemma 5, \hyperref[d-l5b]{p.~\pageref*{d-l5b}} \\ \noalign{\vskip 5pt}
+$u_n$ & the average $\mathbb E_{\rho_n}[(n-I)/(I+2)]$ & \hyperref[s5]{\ref*{s5}} & \hyperref[d-u]{Lemma 5(c)}, p.~\pageref{d-u} \\[3pt]
+$C_n$ & positive factor independent of $\theta$ & \hyperref[s5]{\ref*{s5}} & \hyperref[d-e]{Lemma 5(d)}, p.~\pageref{d-e} \\[3pt]
+$e(i)$ & the sum $\sum_{j=0}^i\theta/(\theta+j)$ & \hyperref[s5]{\ref*{s5}} & \hyperref[d-e]{Lemma 5(d)}, p.~\pageref{d-e} \\[3pt]
+$1_A$ & indicator of the event $A$ & \hyperref[s1]{\ref*{s1}} & weighted law, \hyperref[d-ptheta]{p.~\pageref*{d-ptheta}} \\[3pt]
+$l$ (Lemma 4) & length of a cycle through $o$ & \hyperref[s4]{\ref*{s4}} & proof of Lemma 4, \hyperref[d-phipf]{p.~\pageref*{d-phipf}} \\[3pt]
+$\theta'$ & a second weight, larger than $\theta$ & \hyperref[s5]{\ref*{s5}} & proof of Lemma 5, \hyperref[d-l5b]{p.~\pageref*{d-l5b}} \\[3pt]
+$k$ (Section 5) & summation index in the proofs of Lemma 5(a) and (c) & \hyperref[s5]{\ref*{s5}} & proof of Lemma 5, \hyperref[d-l5a]{p.~\pageref*{d-l5a}} \\[3pt]
+$g_\theta(n)$ & integrand in the two formulas (4.6) & \hyperref[s6]{\ref*{s6}} & proof, \hyperref[d-g]{p.~\pageref*{d-g}} \\[3pt]
+$\sigma'$ & restriction of $\sigma$ to the ends of rung edges & \hyperref[s1]{\ref*{s1}} & introduction, \hyperref[d-sigp]{p.~\pageref*{d-sigp}} \\[3pt]
+\end{longtable}
+\endgroup
+\end{document}
